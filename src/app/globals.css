@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1DB954;
+  --color-brand-hover: #22CF60;
+  --color-brand-deep: #158C3E;
+  --color-canvas: #0C100E;
+  --color-surface: #121814;
+  --color-surface-elevated: #171D19;
+  --color-surface-border: #253028;
+  --color-sage-card: #64776B;
+  --color-sage-card-dark: #4E5E54;
+  --color-player-pill: #E3E5E4;
+  --color-avatar-dark: #2B2B2B;
+  --color-ink: #F3F6F4;
+  --color-ink-muted: #98A59C;
+  --font-sans: var(--font-space-grotesk), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0C100E;
+    color: #F3F6F4;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0C100E;
+    color: #F3F6F4;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(29, 185, 84, 0.35);
+    color: #ffffff;
+  }
+
+  /* Subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0C100E;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #263129;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1DB954;
+  }
+}
+
+/* Signature Artist Profile glowing green header fading into obsidian canvas */
+.artist-hero-glow {
+  background:
+    radial-gradient(ellipse 85% 95% at 50% 25%, #1DB954 0%, #1DB954 45%, #127033 78%, rgba(12, 16, 14, 0) 100%),
+    linear-gradient(180deg, #1DB954 0%, #19A249 58%, #0E341C 84%, #0C100E 100%);
+}
+
+.artist-hero-vignette {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 16, 14, 0.45) 0%,
+    rgba(12, 16, 14, 0) 10%,
+    rgba(12, 16, 14, 0) 90%,
+    rgba(12, 16, 14, 0.45) 100%
+  );
+}
+
+/* Subtle studio grid backdrop */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(29, 185, 84, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 185, 84, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Range input styling for inline audio players */
+input[type="range"].audio-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].audio-scrub::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(12, 16, 14, 0.22);
+}
+input[type="range"].audio-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -3px;
+  border-radius: 9999px;
+  background: #0C100E;
+}
