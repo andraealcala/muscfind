@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
+  ArrowRight,
   Calendar,
   CalendarOff,
   CheckCircle2,
   ExternalLink,
   Loader2,
+  Mic2,
   Music,
   Plus,
   Radio,
@@ -265,7 +267,7 @@ export function DashboardClient({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#253028] bg-[#121814] p-6">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#522B5B] bg-[#2B124C] p-6">
         <div className="flex items-center gap-4">
           <Avatar
             src={profile.avatar_url}
@@ -273,13 +275,13 @@ export function DashboardClient({
             size="lg"
           />
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#1DB954]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#DFB6B2]">
               {accountTypeLabel(profile.account_type)} Dashboard
             </p>
-            <h1 className="text-2xl font-bold text-[#F3F6F4]">
+            <h1 className="text-2xl font-bold text-[#FBE4D8]">
               {profile.display_name}
             </h1>
-            <p className="text-xs text-[#98A59C]">
+            <p className="text-xs text-[#DFB6B2]">
               {profile.city || "Location not set"} • @{profile.username}
             </p>
           </div>
@@ -299,14 +301,41 @@ export function DashboardClient({
         </div>
       </div>
 
+      {/* Optional upgrade card for basic customer accounts */}
+      {!isPerformer && (
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#DFB6B2]/35 bg-gradient-to-r from-[#2B124C] via-[#522B5B]/75 to-[#2B124C] p-5">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#DFB6B2]">
+              Performing live? (Optional)
+            </p>
+            <p className="mt-1 text-sm font-semibold text-[#FBE4D8]">
+              Ready to get booked or join subbing gigs? Upgrade your account anytime.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/settings?role=musician">
+              <Button size="sm">
+                <Mic2 className="h-3.5 w-3.5" /> Register as a Musician
+              </Button>
+            </Link>
+            <Link href="/settings?role=band">
+              <Button size="sm" variant="secondary">
+                <Users className="h-3.5 w-3.5" /> Register a Band
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      )}
+
       {error && (
-        <div className="mb-5 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-200">
+        <div className="mb-5 rounded-lg border border-red-400/35 bg-red-500/15 px-4 py-3 text-xs text-red-100">
           {error}
         </div>
       )}
 
       {/* Tabs */}
-      <div className="mb-8 flex items-center gap-1 overflow-x-auto border-b border-[#1E2721]">
+      <div className="mb-8 flex items-center gap-1 overflow-x-auto border-b border-[#522B5B]">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -315,8 +344,8 @@ export function DashboardClient({
             className={cn(
               "whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors cursor-pointer",
               tab === t.id
-                ? "border-[#1DB954] text-[#1DB954]"
-                : "border-transparent text-[#8D9B91] hover:text-[#F3F6F4]"
+                ? "border-[#DFB6B2] text-[#FBE4D8]"
+                : "border-transparent text-[#DFB6B2]/75 hover:text-[#FBE4D8]"
             )}
           >
             {t.label}
@@ -329,11 +358,11 @@ export function DashboardClient({
         <div className="space-y-8">
           {isPerformer && (
             <section className="space-y-4">
-              <h2 className="text-lg font-bold text-[#F3F6F4]">
+              <h2 className="text-lg font-bold text-[#FBE4D8]">
                 Incoming booking requests ({incomingBookings.length})
               </h2>
               {incomingBookings.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-8 text-center text-sm text-[#8D9B91]">
+                <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-8 text-center text-sm text-[#DFB6B2]">
                   No incoming booking requests yet.
                 </div>
               ) : (
@@ -341,12 +370,12 @@ export function DashboardClient({
                   {incomingBookings.map((b) => (
                     <div
                       key={b.id}
-                      className="rounded-2xl border border-[#222C25] bg-[#121814] p-5"
+                      className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <div className="flex items-center gap-2">
-                            <h3 className="font-bold text-[#F3F6F4]">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-bold text-[#FBE4D8]">
                               {b.event_title}
                             </h3>
                             <span
@@ -358,28 +387,28 @@ export function DashboardClient({
                               {b.status}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-[#98A59C]">
+                          <p className="mt-1 text-xs text-[#DFB6B2]">
                             From {b.customer?.display_name ?? "Customer"} •{" "}
                             {b.event_type} • {formatDate(b.event_date)}
                             {b.event_time ? ` at ${b.event_time}` : ""}
                           </p>
-                          <p className="mt-1 text-xs text-[#B4C0B8]">
+                          <p className="mt-1 text-xs text-[#FBE4D8]/85">
                             {b.venue_name}, {b.venue_city} • {b.duration_hours} hrs
                           </p>
                         </div>
-                        <span className="font-mono text-lg font-bold text-[#1DB954]">
+                        <span className="font-mono text-lg font-bold text-[#FBE4D8]">
                           {formatCurrency(b.budget)}
                         </span>
                       </div>
 
                       {b.additional_requirements && (
-                        <p className="mt-3 rounded-lg bg-[#171D19] p-3 text-xs text-[#C4CFC7]">
+                        <p className="mt-3 rounded-lg bg-[#190019]/60 p-3 text-xs text-[#FBE4D8]/90">
                           {b.additional_requirements}
                         </p>
                       )}
 
                       {b.status === "pending" && (
-                        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#1E2721] pt-4">
+                        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#522B5B] pt-4">
                           <Button
                             size="sm"
                             disabled={busyId === b.id}
@@ -399,7 +428,7 @@ export function DashboardClient({
                       )}
 
                       {b.status === "accepted" && (
-                        <div className="mt-4 border-t border-[#1E2721] pt-4">
+                        <div className="mt-4 border-t border-[#522B5B] pt-4">
                           <Button
                             size="sm"
                             variant="outline"
@@ -418,8 +447,8 @@ export function DashboardClient({
           )}
 
           <section className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#F3F6F4]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-[#FBE4D8]">
                 My sent booking requests ({outgoingBookings.length})
               </h2>
               <Link href="/discover">
@@ -429,7 +458,7 @@ export function DashboardClient({
               </Link>
             </div>
             {outgoingBookings.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-8 text-center text-sm text-[#8D9B91]">
+              <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-8 text-center text-sm text-[#DFB6B2]">
                 You haven&apos;t requested any bookings yet.
               </div>
             ) : (
@@ -437,12 +466,12 @@ export function DashboardClient({
                 {outgoingBookings.map((b) => (
                   <div
                     key={b.id}
-                    className="rounded-2xl border border-[#222C25] bg-[#121814] p-5"
+                    className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <div className="flex items-center gap-2">
-                          <h3 className="font-bold text-[#F3F6F4]">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-bold text-[#FBE4D8]">
                             {b.event_title}
                           </h3>
                           <span
@@ -454,7 +483,7 @@ export function DashboardClient({
                             {b.status}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs text-[#98A59C]">
+                        <p className="mt-1 text-xs text-[#DFB6B2]">
                           Artist:{" "}
                           <Link
                             href={
@@ -462,20 +491,20 @@ export function DashboardClient({
                                 ? `/artists/${b.artist.username}`
                                 : "#"
                             }
-                            className="text-[#1DB954] hover:underline"
+                            className="text-[#FBE4D8] underline-offset-2 hover:underline"
                           >
                             {b.artist?.display_name ?? "Artist"}
                           </Link>{" "}
                           • {formatDate(b.event_date)} • {b.venue_name}, {b.venue_city}
                         </p>
                       </div>
-                      <span className="font-mono text-lg font-bold text-[#F3F6F4]">
+                      <span className="font-mono text-lg font-bold text-[#FBE4D8]">
                         {formatCurrency(b.budget)}
                       </span>
                     </div>
 
                     {b.status === "pending" && (
-                      <div className="mt-4 border-t border-[#1E2721] pt-4">
+                      <div className="mt-4 border-t border-[#522B5B] pt-4">
                         <Button
                           size="sm"
                           variant="danger"
@@ -497,8 +526,8 @@ export function DashboardClient({
       {/* PORTFOLIO TAB */}
       {tab === "portfolio" && (
         <div className="space-y-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#F3F6F4]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold text-[#FBE4D8]">
               Portfolio media ({portfolio.length})
             </h2>
             <Button size="sm" onClick={() => setUploadOpen(true)}>
@@ -506,9 +535,9 @@ export function DashboardClient({
             </Button>
           </div>
           {portfolio.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-12 text-center">
-              <Music className="mx-auto h-9 w-9 text-[#64776B]" />
-              <p className="mt-3 text-sm text-[#98A59C]">
+            <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-12 text-center">
+              <Music className="mx-auto h-9 w-9 text-[#854F6C]" />
+              <p className="mt-3 text-sm text-[#DFB6B2]">
                 Upload audio demos, performance videos, or photos to win more bookings.
               </p>
             </div>
@@ -541,9 +570,9 @@ export function DashboardClient({
           <div className="lg:col-span-5">
             <form
               onSubmit={handleAddMember}
-              className="rounded-2xl border border-[#222C25] bg-[#121814] p-5 space-y-4"
+              className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5 space-y-4"
             >
-              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#1DB954]">
+              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#DFB6B2]">
                 Add band member
               </h2>
               <div>
@@ -607,9 +636,9 @@ export function DashboardClient({
 
           <div className="lg:col-span-7 space-y-3">
             {members.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-10 text-center">
-                <Users className="mx-auto h-9 w-9 text-[#64776B]" />
-                <p className="mt-2 text-sm text-[#98A59C]">
+              <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-10 text-center">
+                <Users className="mx-auto h-9 w-9 text-[#854F6C]" />
+                <p className="mt-2 text-sm text-[#DFB6B2]">
                   Add your current band members so event clients know your lineup.
                 </p>
               </div>
@@ -617,17 +646,17 @@ export function DashboardClient({
               members.map((m) => (
                 <div
                   key={m.id}
-                  className="flex items-start justify-between gap-4 rounded-2xl border border-[#222C25] bg-[#121814] p-4"
+                  className="flex items-start justify-between gap-4 rounded-2xl border border-[#522B5B] bg-[#2B124C] p-4"
                 >
                   <div className="flex items-start gap-3">
                     <Avatar src={m.avatar_url} name={m.name} size="md" />
                     <div>
-                      <h3 className="font-bold text-[#F3F6F4]">{m.name}</h3>
-                      <p className="text-xs font-medium text-[#1DB954]">
+                      <h3 className="font-bold text-[#FBE4D8]">{m.name}</h3>
+                      <p className="text-xs font-medium text-[#DFB6B2]">
                         {m.role} • {m.instrument}
                       </p>
                       {m.bio && (
-                        <p className="mt-1 text-xs text-[#A8B4AC]">{m.bio}</p>
+                        <p className="mt-1 text-xs text-[#FBE4D8]/85">{m.bio}</p>
                       )}
                     </div>
                   </div>
@@ -638,7 +667,7 @@ export function DashboardClient({
                     disabled={busyId === m.id}
                     onClick={() => handleRemoveMember(m.id)}
                   >
-                    <Trash2 className="h-4 w-4 text-red-300" />
+                    <Trash2 className="h-4 w-4 text-red-200" />
                   </Button>
                 </div>
               ))
@@ -650,8 +679,8 @@ export function DashboardClient({
       {/* GIGS / APPLICATIONS TAB */}
       {tab === "gigs" && isBand && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#F3F6F4]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold text-[#FBE4D8]">
               My posted replacement gigs ({myGigs.length})
             </h2>
             <PostGigButton
@@ -660,9 +689,9 @@ export function DashboardClient({
             />
           </div>
           {myGigs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-10 text-center">
-              <Radio className="mx-auto h-9 w-9 text-[#64776B]" />
-              <p className="mt-2 text-sm text-[#98A59C]">
+            <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-10 text-center">
+              <Radio className="mx-auto h-9 w-9 text-[#854F6C]" />
+              <p className="mt-2 text-sm text-[#DFB6B2]">
                 Need a temporary sub? Post a gig to receive musician applications.
               </p>
             </div>
@@ -672,11 +701,11 @@ export function DashboardClient({
                 <Link
                   key={g.id}
                   href={`/gigs/${g.id}`}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#222C25] bg-[#121814] p-5 hover:border-[#1DB954]/50 transition-colors"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5 hover:border-[#DFB6B2] transition-colors"
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase text-[#1DB954]">
+                      <span className="font-mono text-[10px] uppercase text-[#DFB6B2]">
                         {g.instrument_needed}
                       </span>
                       <span
@@ -688,12 +717,12 @@ export function DashboardClient({
                         {g.status}
                       </span>
                     </div>
-                    <h3 className="mt-1 font-bold text-[#F3F6F4]">{g.title}</h3>
-                    <p className="text-xs text-[#98A59C]">
+                    <h3 className="mt-1 font-bold text-[#FBE4D8]">{g.title}</h3>
+                    <p className="text-xs text-[#DFB6B2]">
                       {g.location_city} • {formatDate(g.gig_date)}
                     </p>
                   </div>
-                  <span className="font-mono text-base font-bold text-[#1DB954]">
+                  <span className="font-mono text-base font-bold text-[#FBE4D8]">
                     {formatCurrency(g.compensation)}
                   </span>
                 </Link>
@@ -705,8 +734,8 @@ export function DashboardClient({
 
       {tab === "gigs" && profile.account_type === "musician" && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#F3F6F4]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold text-[#FBE4D8]">
               My gig applications ({myApplications.length})
             </h2>
             <Link href="/gigs">
@@ -716,7 +745,7 @@ export function DashboardClient({
             </Link>
           </div>
           {myApplications.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-10 text-center text-sm text-[#8D9B91]">
+            <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-10 text-center text-sm text-[#DFB6B2]">
               You haven&apos;t applied to any replacement gigs yet.
             </div>
           ) : (
@@ -725,13 +754,13 @@ export function DashboardClient({
                 <Link
                   key={app.id}
                   href={`/gigs/${app.gig_id}`}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#222C25] bg-[#121814] p-5 hover:border-[#1DB954]/50 transition-colors"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5 hover:border-[#DFB6B2] transition-colors"
                 >
                   <div>
-                    <h3 className="font-bold text-[#F3F6F4]">
+                    <h3 className="font-bold text-[#FBE4D8]">
                       {app.gig?.title ?? "Replacement gig"}
                     </h3>
-                    <p className="text-xs text-[#98A59C]">
+                    <p className="text-xs text-[#DFB6B2]">
                       {app.gig?.instrument_needed} • {app.gig?.location_city} •{" "}
                       {formatDate(app.gig?.gig_date)}
                     </p>
@@ -757,9 +786,9 @@ export function DashboardClient({
           <div className="md:col-span-5">
             <form
               onSubmit={handleAddBlockedDate}
-              className="rounded-2xl border border-[#222C25] bg-[#121814] p-5 space-y-4"
+              className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5 space-y-4"
             >
-              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#1DB954]">
+              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#DFB6B2]">
                 Block unavailable date
               </h2>
               <div>
@@ -791,9 +820,9 @@ export function DashboardClient({
 
           <div className="md:col-span-7 space-y-3">
             {blocked.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-10 text-center">
-                <Calendar className="mx-auto h-9 w-9 text-[#1DB954]" />
-                <p className="mt-2 text-sm text-[#98A59C]">
+              <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-10 text-center">
+                <Calendar className="mx-auto h-9 w-9 text-[#DFB6B2]" />
+                <p className="mt-2 text-sm text-[#DFB6B2]">
                   Your calendar is completely open. Block dates when you&apos;re booked.
                 </p>
               </div>
@@ -801,16 +830,16 @@ export function DashboardClient({
               blocked.map((b) => (
                 <div
                   key={b.id}
-                  className="flex items-center justify-between rounded-xl border border-[#222C25] bg-[#121814] px-4 py-3"
+                  className="flex items-center justify-between rounded-xl border border-[#522B5B] bg-[#2B124C] px-4 py-3"
                 >
                   <div className="flex items-center gap-3">
-                    <CalendarOff className="h-4 w-4 text-amber-300" />
+                    <CalendarOff className="h-4 w-4 text-[#DFB6B2]" />
                     <div>
-                      <p className="font-mono text-sm font-semibold text-[#F3F6F4]">
+                      <p className="font-mono text-sm font-semibold text-[#FBE4D8]">
                         {formatDate(b.blocked_date)}
                       </p>
                       {b.note && (
-                        <p className="text-xs text-[#98A59C]">{b.note}</p>
+                        <p className="text-xs text-[#DFB6B2]">{b.note}</p>
                       )}
                     </div>
                   </div>
@@ -821,7 +850,7 @@ export function DashboardClient({
                     disabled={busyId === b.id}
                     onClick={() => handleRemoveBlockedDate(b.id)}
                   >
-                    <Trash2 className="h-4 w-4 text-red-300" />
+                    <Trash2 className="h-4 w-4 text-red-200" />
                   </Button>
                 </div>
               ))
@@ -834,7 +863,7 @@ export function DashboardClient({
       {tab === "saved" && (
         <div>
           {savedArtists.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-10 text-center text-sm text-[#8D9B91]">
+            <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-10 text-center text-sm text-[#DFB6B2]">
               You aren&apos;t following any musicians or bands yet.
             </div>
           ) : (
@@ -843,14 +872,14 @@ export function DashboardClient({
                 <Link
                   key={a.id}
                   href={`/artists/${a.username}`}
-                  className="flex items-center gap-3 rounded-2xl border border-[#222C25] bg-[#121814] p-4 hover:border-[#1DB954]/50 transition-colors"
+                  className="flex items-center gap-3 rounded-2xl border border-[#522B5B] bg-[#2B124C] p-4 hover:border-[#DFB6B2] transition-colors"
                 >
                   <Avatar src={a.avatar_url} name={a.display_name} size="md" />
                   <div className="min-w-0">
-                    <h3 className="truncate font-bold text-[#F3F6F4]">
+                    <h3 className="truncate font-bold text-[#FBE4D8]">
                       {a.display_name}
                     </h3>
-                    <p className="font-mono text-[10px] text-[#98A59C]">
+                    <p className="font-mono text-[10px] text-[#DFB6B2]">
                       {accountTypeLabel(a.account_type)}
                       {a.city ? ` • ${a.city}` : ""}
                     </p>

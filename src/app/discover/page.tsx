@@ -54,14 +54,14 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 border-b border-[#1E2721] pb-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#1DB954]">
+      <div className="mb-8 border-b border-[#522B5B] pb-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#DFB6B2]">
           {siteConfig.signalCode} // DIRECTORY
         </p>
-        <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-[#F3F6F4]">
+        <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-[#FBE4D8]">
           Discover musicians &amp; bands
         </h1>
-        <p className="mt-1.5 text-sm text-[#98A59C]">
+        <p className="mt-1.5 text-sm text-[#DFB6B2]">
           Filter by city, instrument, genre, event type, rate, and availability date.
         </p>
       </div>
@@ -72,12 +72,12 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
         </aside>
 
         <div className="lg:col-span-9">
-          <div className="mb-4 flex items-center justify-between text-xs text-[#98A59C]">
+          <div className="mb-4 flex items-center justify-between text-xs text-[#DFB6B2]">
             <span className="font-mono">
               {artists.length} result{artists.length === 1 ? "" : "s"}
             </span>
             {filters.date && (
-              <span className="rounded-full bg-[#1DB954]/12 px-2.5 py-0.5 text-[#7FE2A1]">
+              <span className="rounded-full bg-[#522B5B] px-2.5 py-0.5 text-[#FBE4D8]">
                 Available on {filters.date}
               </span>
             )}
@@ -90,26 +90,26 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814] p-12 text-center">
-              <Music2 className="mx-auto h-10 w-10 text-[#64776B]" />
-              <h2 className="mt-3 text-lg font-bold text-[#F3F6F4]">
+            <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C] p-12 text-center">
+              <Music2 className="mx-auto h-10 w-10 text-[#854F6C]" />
+              <h2 className="mt-3 text-lg font-bold text-[#FBE4D8]">
                 {configured
                   ? "No matching performers found"
                   : "Database not connected yet"}
               </h2>
-              <p className="mx-auto mt-1.5 max-w-md text-sm text-[#98A59C]">
+              <p className="mx-auto mt-1.5 max-w-md text-sm text-[#DFB6B2]">
                 {configured
                   ? "Try clearing a filter or invite local bands and musicians to join."
                   : "Connect your Supabase project in .env.local to query real musicians, bands, rates, and availability."}
               </p>
-              <div className="mt-5 flex justify-center gap-3">
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <Link href="/discover">
                   <Button variant="secondary" size="sm">
                     Clear filters
                   </Button>
                 </Link>
                 <Link href="/signup?role=musician">
-                  <Button size="sm">Join as Performer</Button>
+                  <Button size="sm">Register as a Musician</Button>
                 </Link>
               </div>
             </div>

@@ -85,11 +85,11 @@ export function ReviewSection({
     <section className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-[#F3F6F4]">Reviews</h2>
-          <p className="text-xs text-[#98A59C]">
+          <h2 className="text-xl font-bold text-[#FBE4D8]">Reviews</h2>
+          <p className="text-xs text-[#DFB6B2]">
             {avgRating ? (
               <>
-                <span className="font-mono font-semibold text-[#1DB954]">
+                <span className="font-mono font-semibold text-[#FBE4D8]">
                   {avgRating} / 5.0
                 </span>{" "}
                 from {reviews.length} review{reviews.length === 1 ? "" : "s"}
@@ -114,10 +114,10 @@ export function ReviewSection({
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-[#253028] bg-[#121814] p-5 space-y-4"
+          className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5 space-y-4"
         >
           {error && (
-            <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-200">
+            <div className="rounded-lg border border-red-400/35 bg-red-500/15 px-3 py-2 text-xs text-red-100">
               {error}
             </div>
           )}
@@ -138,8 +138,8 @@ export function ReviewSection({
                       className={cn(
                         "h-5 w-5",
                         star <= rating
-                          ? "fill-[#1DB954] text-[#1DB954]"
-                          : "text-[#4A5950]"
+                          ? "fill-[#DFB6B2] text-[#DFB6B2]"
+                          : "text-[#854F6C]"
                       )}
                     />
                   </button>
@@ -183,7 +183,7 @@ export function ReviewSection({
       )}
 
       {reviews.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-8 text-center text-sm text-[#8D9B91]">
+        <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-8 text-center text-sm text-[#DFB6B2]">
           Be the first to share a review after booking this performer.
         </div>
       ) : (
@@ -191,7 +191,7 @@ export function ReviewSection({
           {reviews.map((rev) => (
             <article
               key={rev.id}
-              className="rounded-2xl border border-[#222C25] bg-[#121814] p-5"
+              className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -201,10 +201,10 @@ export function ReviewSection({
                     size="sm"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-[#F3F6F4]">
+                    <p className="text-sm font-semibold text-[#FBE4D8]">
                       {rev.reviewer?.display_name ?? "Verified client"}
                     </p>
-                    <p className="font-mono text-[10px] text-[#7D8B81]">
+                    <p className="font-mono text-[10px] text-[#DFB6B2]/80">
                       {formatDate(rev.created_at)}
                       {rev.event_type ? ` • ${rev.event_type}` : ""}
                     </p>
@@ -217,14 +217,14 @@ export function ReviewSection({
                       className={cn(
                         "h-3.5 w-3.5",
                         s <= rev.rating
-                          ? "fill-[#1DB954] text-[#1DB954]"
-                          : "text-[#39483E]"
+                          ? "fill-[#DFB6B2] text-[#DFB6B2]"
+                          : "text-[#522B5B]"
                       )}
                     />
                   ))}
                 </div>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-[#C4CFC7]">
+              <p className="mt-3 text-sm leading-relaxed text-[#FBE4D8]/90">
                 {rev.comment}
               </p>
             </article>

@@ -70,8 +70,8 @@ export function FollowButton({
       disabled={busy}
       className={
         following
-          ? "border-[#1DB954]/50 bg-[#0C100E]/60 text-[#1DB954]"
-          : "border-[#0C100E]/40 bg-[#0C100E]/30 text-white hover:bg-[#0C100E]/60 hover:border-[#0C100E]"
+          ? "border-[#DFB6B2]/70 bg-[#522B5B] text-[#FBE4D8]"
+          : "border-[#DFB6B2]/50 bg-[#190019]/45 text-[#FBE4D8] hover:bg-[#522B5B] hover:border-[#FBE4D8]"
       }
     >
       {following ? (

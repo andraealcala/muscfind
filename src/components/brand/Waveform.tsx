@@ -34,7 +34,7 @@ export function Waveform({
           style={{ height: `${h}%` }}
           className={cn(
             "w-[3px] min-w-[2px] rounded-full transition-transform duration-300",
-            inverted ? "bg-[#0C100E]/75" : "bg-[#1DB954]",
+            inverted ? "bg-[#2B124C]/80" : "bg-[#DFB6B2]",
             barClassName
           )}
         />

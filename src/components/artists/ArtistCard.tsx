@@ -13,10 +13,10 @@ export function ArtistCard({ artist }: { artist: ArtistSummary }) {
   return (
     <Link
       href={`/artists/${artist.username}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#222C25] bg-[#121814] transition-all hover:border-[#1DB954]/55 hover:-translate-y-0.5"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-[#522B5B] bg-[#2B124C] transition-all hover:border-[#DFB6B2] hover:-translate-y-0.5"
     >
-      {/* Signature green glow top strip */}
-      <div className="relative h-24 overflow-hidden bg-gradient-to-b from-[#1DB954]/35 via-[#1DB954]/12 to-transparent p-4">
+      {/* Signature plum-to-mauve glow top strip */}
+      <div className="relative h-24 overflow-hidden bg-gradient-to-b from-[#854F6C]/60 via-[#522B5B]/45 to-transparent p-4">
         <div className="flex items-start justify-between gap-2">
           <span
             className={cn(
@@ -26,7 +26,7 @@ export function ArtistCard({ artist }: { artist: ArtistSummary }) {
           >
             {artist.availability_status}
           </span>
-          <span className="rounded-full bg-[#0C100E]/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#D7E2DA]">
+          <span className="rounded-full bg-[#190019]/75 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#FBE4D8]">
             {accountTypeLabel(artist.account_type)}
           </span>
         </div>
@@ -39,13 +39,13 @@ export function ArtistCard({ artist }: { artist: ArtistSummary }) {
             src={artist.avatar_url}
             name={artist.display_name}
             size="lg"
-            className="ring-4 ring-[#121814] group-hover:ring-[#1DB954]/40 transition-all"
+            className="ring-4 ring-[#2B124C] group-hover:ring-[#DFB6B2]/60 transition-all"
           />
           {artist.avg_rating != null && (
-            <div className="flex items-center gap-1 rounded-full border border-[#253028] bg-[#171D19] px-2.5 py-1 text-xs font-semibold text-[#F3F6F4]">
-              <Star className="h-3.5 w-3.5 fill-[#1DB954] text-[#1DB954]" />
+            <div className="flex items-center gap-1 rounded-full border border-[#522B5B] bg-[#190019]/70 px-2.5 py-1 text-xs font-semibold text-[#FBE4D8]">
+              <Star className="h-3.5 w-3.5 fill-[#DFB6B2] text-[#DFB6B2]" />
               {artist.avg_rating.toFixed(1)}
-              <span className="text-[#7D8B81] font-normal">
+              <span className="text-[#DFB6B2]/75 font-normal">
                 ({artist.review_count})
               </span>
             </div>
@@ -54,21 +54,21 @@ export function ArtistCard({ artist }: { artist: ArtistSummary }) {
 
         <div className="mt-3">
           <div className="flex items-center gap-1.5">
-            <h3 className="truncate text-lg font-bold text-[#F3F6F4] group-hover:text-[#1DB954] transition-colors">
+            <h3 className="truncate text-lg font-bold text-[#FBE4D8] group-hover:text-[#DFB6B2] transition-colors">
               {artist.display_name}
             </h3>
             {artist.is_verified && (
-              <BadgeCheck className="h-4 w-4 shrink-0 text-[#1DB954]" />
+              <BadgeCheck className="h-4 w-4 shrink-0 text-[#DFB6B2]" />
             )}
           </div>
           {artist.city && (
-            <p className="mt-0.5 flex items-center gap-1 font-mono text-[11px] text-[#98A59C]">
-              <MapPin className="h-3 w-3 text-[#1DB954]" />
+            <p className="mt-0.5 flex items-center gap-1 font-mono text-[11px] text-[#DFB6B2]">
+              <MapPin className="h-3 w-3 text-[#DFB6B2]" />
               {artist.city}
             </p>
           )}
           {artist.headline && (
-            <p className="mt-2 line-clamp-2 text-xs text-[#A8B4AC]">
+            <p className="mt-2 line-clamp-2 text-xs text-[#FBE4D8]/85">
               {artist.headline}
             </p>
           )}
@@ -79,7 +79,7 @@ export function ArtistCard({ artist }: { artist: ArtistSummary }) {
           {artist.genres.slice(0, 2).map((genre) => (
             <span
               key={genre}
-              className="rounded-md bg-[#1DB954]/10 px-2 py-0.5 text-[11px] font-medium text-[#7FE2A1]"
+              className="rounded-md bg-[#522B5B] px-2 py-0.5 text-[11px] font-medium text-[#FBE4D8]"
             >
               {genre}
             </span>
@@ -87,7 +87,7 @@ export function ArtistCard({ artist }: { artist: ArtistSummary }) {
           {artist.instruments.slice(0, 2).map((inst) => (
             <span
               key={inst}
-              className="rounded-md bg-white/5 px-2 py-0.5 text-[11px] text-[#C4CFC7]"
+              className="rounded-md bg-[#190019]/50 px-2 py-0.5 text-[11px] text-[#DFB6B2]"
             >
               {inst}
             </span>
@@ -95,11 +95,11 @@ export function ArtistCard({ artist }: { artist: ArtistSummary }) {
         </div>
 
         {/* Bottom rate & portfolio count */}
-        <div className="mt-auto flex items-center justify-between border-t border-[#1F2922] pt-3.5 text-xs mt-4">
-          <span className="font-mono font-semibold text-[#F3F6F4]">
+        <div className="mt-auto flex items-center justify-between border-t border-[#522B5B] pt-3.5 text-xs">
+          <span className="font-mono font-semibold text-[#FBE4D8]">
             {formatRateRange(artist.rate_min, artist.rate_max, artist.rate_unit)}
           </span>
-          <span className="flex items-center gap-1 text-[#8D9B91]">
+          <span className="flex items-center gap-1 text-[#DFB6B2]/85">
             <Music2 className="h-3.5 w-3.5" />
             {artist.portfolio_count} media
           </span>

@@ -23,10 +23,10 @@ export default async function DashboardPage() {
   if (!isSupabaseConfigured()) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold text-[#F3F6F4]">
+        <h1 className="text-2xl font-bold text-[#FBE4D8]">
           Connect Supabase to access your dashboard
         </h1>
-        <p className="mt-2 text-sm text-[#98A59C]">
+        <p className="mt-2 text-sm text-[#DFB6B2]">
           Add your Supabase credentials to <code className="font-mono">.env.local</code>{" "}
           and apply the database migration in <code className="font-mono">supabase/migrations/</code>.
         </p>

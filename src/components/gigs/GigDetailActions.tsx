@@ -150,8 +150,8 @@ export function GigDetailActions({
   if (isBandOwner) {
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl border border-[#222C25] bg-[#121814] p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#98A59C]">
+        <div className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#DFB6B2]">
             Manage gig status
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -171,17 +171,17 @@ export function GigDetailActions({
         </div>
 
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-[#F3F6F4]">
+          <h2 className="text-xl font-bold text-[#FBE4D8]">
             Applications ({applications.length})
           </h2>
           {error && (
-            <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-200">
+            <div className="rounded-lg border border-red-400/35 bg-red-500/15 px-3 py-2 text-xs text-red-100">
               {error}
             </div>
           )}
 
           {applications.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814]/50 p-8 text-center text-sm text-[#8D9B91]">
+            <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C]/60 p-8 text-center text-sm text-[#DFB6B2]">
               No applications received yet. Share this gig link with local musicians.
             </div>
           ) : (
@@ -189,7 +189,7 @@ export function GigDetailActions({
               {applications.map((app) => (
                 <div
                   key={app.id}
-                  className="rounded-2xl border border-[#222C25] bg-[#121814] p-5"
+                  className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
@@ -205,11 +205,11 @@ export function GigDetailActions({
                               ? `/artists/${app.applicant.username}`
                               : "#"
                           }
-                          className="font-bold text-[#F3F6F4] hover:text-[#1DB954]"
+                          className="font-bold text-[#FBE4D8] hover:text-[#DFB6B2]"
                         >
                           {app.applicant?.display_name ?? "Musician"}
                         </Link>
-                        <p className="font-mono text-[11px] text-[#98A59C]">
+                        <p className="font-mono text-[11px] text-[#DFB6B2]">
                           {app.applicant?.city ?? "Philippines"} •{" "}
                           {app.applicant?.experience_years ?? 0} yrs exp
                         </p>
@@ -218,7 +218,7 @@ export function GigDetailActions({
 
                     <div className="flex items-center gap-2">
                       {app.proposed_rate != null && (
-                        <span className="rounded-full bg-[#171D19] px-3 py-1 font-mono text-xs text-[#F3F6F4]">
+                        <span className="rounded-full bg-[#190019]/60 px-3 py-1 font-mono text-xs text-[#FBE4D8]">
                           {formatCurrency(app.proposed_rate)}
                         </span>
                       )}
@@ -233,7 +233,7 @@ export function GigDetailActions({
                     </div>
                   </div>
 
-                  <p className="mt-3 text-sm text-[#C4CFC7] whitespace-pre-line">
+                  <p className="mt-3 text-sm text-[#FBE4D8]/90 whitespace-pre-line">
                     {app.cover_message}
                   </p>
 
@@ -242,14 +242,14 @@ export function GigDetailActions({
                       href={app.portfolio_link!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-block text-xs text-[#1DB954] hover:underline"
+                      className="mt-2 inline-block text-xs text-[#DFB6B2] hover:text-[#FBE4D8] hover:underline"
                     >
                       View attached portfolio link →
                     </a>
                   )}
 
                   {app.status === "pending" && gig.status === "open" && (
-                    <div className="mt-4 flex flex-wrap gap-2 border-t border-[#1E2721] pt-4">
+                    <div className="mt-4 flex flex-wrap gap-2 border-t border-[#522B5B] pt-4">
                       <Button
                         size="sm"
                         disabled={busyId === app.id}
@@ -279,13 +279,13 @@ export function GigDetailActions({
   // Applicant View
   if (existingApplication) {
     return (
-      <div className="rounded-2xl border border-[#1DB954]/30 bg-[#121814] p-6">
+      <div className="rounded-2xl border border-[#DFB6B2]/45 bg-[#2B124C] p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1DB954]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#DFB6B2]">
               Your application
             </p>
-            <h3 className="mt-1 text-lg font-bold text-[#F3F6F4]">
+            <h3 className="mt-1 text-lg font-bold text-[#FBE4D8]">
               Application submitted
             </h3>
           </div>
@@ -298,7 +298,7 @@ export function GigDetailActions({
             {existingApplication.status}
           </span>
         </div>
-        <p className="mt-3 text-sm text-[#C4CFC7]">
+        <p className="mt-3 text-sm text-[#FBE4D8]/90">
           {existingApplication.cover_message}
         </p>
         {existingApplication.status === "pending" && (
@@ -318,21 +318,21 @@ export function GigDetailActions({
 
   if (gig.status !== "open") {
     return (
-      <div className="rounded-2xl border border-[#253028] bg-[#121814] p-6 text-center text-sm text-[#98A59C]">
-        This gig is currently <span className="font-semibold text-[#F3F6F4]">{gig.status}</span> and no longer accepting applications.
+      <div className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-6 text-center text-sm text-[#DFB6B2]">
+        This gig is currently <span className="font-semibold text-[#FBE4D8]">{gig.status}</span> and no longer accepting applications.
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-[#222C25] bg-[#121814] p-6">
-      <h2 className="text-xl font-bold text-[#F3F6F4]">Apply for this gig</h2>
-      <p className="mt-1 text-xs text-[#98A59C]">
+    <div className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-6">
+      <h2 className="text-xl font-bold text-[#FBE4D8]">Apply for this gig</h2>
+      <p className="mt-1 text-xs text-[#DFB6B2]">
         Let the band know your availability, experience, and gear setup.
       </p>
 
       {error && (
-        <div className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+        <div className="mt-4 rounded-lg border border-red-400/35 bg-red-500/15 px-3.5 py-2.5 text-xs text-red-100">
           {error}
         </div>
       )}
@@ -343,7 +343,7 @@ export function GigDetailActions({
             <Button>Log in to apply</Button>
           </Link>
           <Link href="/signup?role=musician">
-            <Button variant="secondary">Create musician account</Button>
+            <Button variant="secondary">Register as a Musician</Button>
           </Link>
         </div>
       ) : (

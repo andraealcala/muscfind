@@ -22,10 +22,6 @@ interface PortfolioCardProps {
   onDeleted?: (id: string) => void;
 }
 
-/**
- * Portfolio media card modeled directly after the muted sage-green (#64776B)
- * media card with light-grey pill player bar in Initial reference.png.
- */
 export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) {
   const router = useRouter();
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -108,13 +104,13 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
 
   return (
     <>
-      <div className="relative overflow-hidden rounded-2xl bg-[#64776B] p-4 shadow-lg transition-transform hover:scale-[1.01] sm:p-5">
+      <div className="relative overflow-hidden rounded-2xl border border-[#522B5B] bg-[#522B5B]/75 p-4 shadow-lg transition-transform hover:scale-[1.01] hover:border-[#DFB6B2] sm:p-5">
         {/* Background preview for photo or video */}
         {item.media_type === "photo" && (
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
-            className="mb-3 block h-48 w-full overflow-hidden rounded-xl bg-[#4E5E54] cursor-pointer"
+            className="mb-3 block h-48 w-full overflow-hidden rounded-xl bg-[#2B124C] cursor-pointer"
           >
             <img
               src={item.media_url}
@@ -125,7 +121,7 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
         )}
 
         {item.media_type === "video" && (
-          <div className="mb-3 overflow-hidden rounded-xl bg-[#0C100E]">
+          <div className="mb-3 overflow-hidden rounded-xl bg-[#190019]">
             {embedUrl ? (
               <div className="aspect-video w-full">
                 <iframe
@@ -142,27 +138,27 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
                 poster={item.thumbnail_url ?? undefined}
                 controls
                 preload="metadata"
-                className="aspect-video w-full bg-black object-cover"
+                className="aspect-video w-full bg-[#190019] object-cover"
               />
             )}
           </div>
         )}
 
         {/* Top row: metadata & owner menu */}
-        <div className="flex items-start justify-between gap-3 text-[#0C100E]">
+        <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0C100E]/75">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#DFB6B2]">
               {item.media_type === "audio" && <Volume2 className="h-3 w-3" />}
               {item.media_type === "video" && <Video className="h-3 w-3" />}
               {item.media_type === "photo" && <ImageIcon className="h-3 w-3" />}
               <span>{item.media_type}</span>
               {item.genre && <span>• {item.genre}</span>}
             </div>
-            <h3 className="mt-1 truncate text-base font-bold text-[#F3F6F4]">
+            <h3 className="mt-1 truncate text-base font-bold text-[#FBE4D8]">
               {item.title}
             </h3>
             {item.description && (
-              <p className="mt-1 line-clamp-2 text-xs text-[#E3ECE6]/85">
+              <p className="mt-1 line-clamp-2 text-xs text-[#FBE4D8]/85">
                 {item.description}
               </p>
             )}
@@ -174,17 +170,17 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
                 type="button"
                 aria-label="Manage portfolio item"
                 onClick={() => setMenuOpen((o) => !o)}
-                className="rounded-lg p-1.5 text-[#F3F6F4]/80 hover:bg-black/15 hover:text-white cursor-pointer"
+                className="rounded-lg p-1.5 text-[#DFB6B2] hover:bg-[#190019]/40 hover:text-[#FBE4D8] cursor-pointer"
               >
                 <MoreHorizontal className="h-4 w-4" />
               </button>
               {menuOpen && (
-                <div className="absolute right-0 top-8 z-20 w-36 rounded-lg border border-[#253028] bg-[#111713] p-1 shadow-xl">
+                <div className="absolute right-0 top-8 z-20 w-36 rounded-lg border border-[#522B5B] bg-[#2B124C] p-1 shadow-xl">
                   <button
                     type="button"
                     onClick={handleDelete}
                     disabled={deleting}
-                    className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-xs text-red-300 hover:bg-red-500/10 cursor-pointer"
+                    className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-xs text-red-200 hover:bg-red-500/15 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     {deleting ? "Deleting..." : "Delete"}
@@ -195,16 +191,16 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
           )}
         </div>
 
-        {/* Signature light-grey pill player bar (reference fidelity!) */}
+        {/* Soft blush pill player bar */}
         {item.media_type === "audio" && (
           <div className="mt-5">
             <audio ref={audioRef} src={item.media_url} preload="metadata" />
-            <div className="flex h-10 items-center gap-3 rounded-full bg-[#E3E5E4] px-2.5 text-[#0C100E] shadow-inner">
+            <div className="flex h-10 items-center gap-3 rounded-full bg-[#FBE4D8] px-2.5 text-[#190019] shadow-inner">
               <button
                 type="button"
                 onClick={toggleAudio}
                 aria-label={isPlaying ? "Pause audio" : "Play audio"}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#0C100E] text-[#0C100E] hover:bg-[#0C100E] hover:text-[#E3E5E4] transition-colors cursor-pointer"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#190019] text-[#190019] hover:bg-[#190019] hover:text-[#FBE4D8] transition-colors cursor-pointer"
               >
                 {isPlaying ? (
                   <Pause className="h-3.5 w-3.5 fill-current" />
@@ -222,7 +218,7 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
                 aria-label="Audio playback progress"
                 className="audio-scrub flex-1"
               />
-              <span className="font-mono text-[10px] font-semibold tabular-nums text-[#0C100E]/80 pr-1.5">
+              <span className="font-mono text-[10px] font-semibold tabular-nums text-[#2B124C] pr-1.5">
                 {formatDuration(currentTime)} / {formatDuration(duration)}
               </span>
             </div>
@@ -233,15 +229,15 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
           <button
             type="button"
             onClick={() => setVideoOpen(true)}
-            className="mt-3 flex h-9 w-full items-center justify-between rounded-full bg-[#E3E5E4] px-3 text-xs font-semibold text-[#0C100E] hover:bg-white transition-colors cursor-pointer"
+            className="mt-3 flex h-9 w-full items-center justify-between rounded-full bg-[#FBE4D8] px-3 text-xs font-semibold text-[#190019] hover:bg-[#DFB6B2] transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#0C100E]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#190019]">
                 <Play className="h-3 w-3 fill-current ml-0.5" />
               </span>
               Open full view
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-wider opacity-70">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#2B124C]">
               Video
             </span>
           </button>
@@ -251,13 +247,13 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
-            className="mt-3 flex h-9 w-full items-center justify-between rounded-full bg-[#E3E5E4] px-3 text-xs font-semibold text-[#0C100E] hover:bg-white transition-colors cursor-pointer"
+            className="mt-3 flex h-9 w-full items-center justify-between rounded-full bg-[#FBE4D8] px-3 text-xs font-semibold text-[#190019] hover:bg-[#DFB6B2] transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2">
               <ImageIcon className="h-3.5 w-3.5" />
               View photo
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-wider opacity-70">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#2B124C]">
               Gallery
             </span>
           </button>
@@ -267,13 +263,13 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
       {/* Photo Lightbox */}
       {lightboxOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#190019]/92 p-4 backdrop-blur-sm"
           onClick={() => setLightboxOpen(false)}
         >
           <button
             type="button"
             aria-label="Close lightbox"
-            className="absolute right-5 top-5 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 cursor-pointer"
+            className="absolute right-5 top-5 rounded-full bg-[#522B5B] p-2 text-[#FBE4D8] hover:bg-[#854F6C] cursor-pointer"
           >
             <X className="h-6 w-6" />
           </button>
@@ -288,20 +284,20 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
       {/* Video Full Modal */}
       {videoOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#190019]/92 p-4 backdrop-blur-sm"
           onClick={() => setVideoOpen(false)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#253028] bg-[#0C100E]"
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#522B5B] bg-[#2B124C]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#222B25] px-4 py-3">
-              <span className="text-sm font-semibold text-[#F3F6F4]">{item.title}</span>
+            <div className="flex items-center justify-between border-b border-[#522B5B] px-4 py-3">
+              <span className="text-sm font-semibold text-[#FBE4D8]">{item.title}</span>
               <button
                 type="button"
                 aria-label="Close video"
                 onClick={() => setVideoOpen(false)}
-                className="rounded-lg p-1 text-[#98A59C] hover:text-white cursor-pointer"
+                className="rounded-lg p-1 text-[#DFB6B2] hover:text-[#FBE4D8] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -321,7 +317,7 @@ export function PortfolioCard({ item, isOwner, onDeleted }: PortfolioCardProps) 
                 src={item.media_url}
                 controls
                 autoPlay
-                className="aspect-video w-full bg-black"
+                className="aspect-video w-full bg-[#190019]"
               />
             )}
           </div>

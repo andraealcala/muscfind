@@ -46,15 +46,15 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="mx-auto flex min-h-[75vh] max-w-md flex-col justify-center px-4 py-12">
-      <div className="rounded-2xl border border-[#253028] bg-[#121814] p-7">
-        <h1 className="text-2xl font-bold text-[#F3F6F4]">Choose a new password</h1>
-        <p className="mt-1.5 text-sm text-[#98A59C]">
+      <div className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-7">
+        <h1 className="text-2xl font-bold text-[#FBE4D8]">Choose a new password</h1>
+        <p className="mt-1.5 text-sm text-[#DFB6B2]">
           Enter a new strong password for your account.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && (
-            <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+            <div className="rounded-lg border border-red-400/35 bg-red-500/15 px-3.5 py-2.5 text-xs text-red-100">
               {error}
             </div>
           )}

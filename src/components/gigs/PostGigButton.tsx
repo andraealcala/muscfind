@@ -48,7 +48,7 @@ export function PostGigButton({ bandId, accountType }: PostGigButtonProps) {
       return;
     }
     if (accountType !== "band") {
-      router.push("/settings");
+      router.push("/settings?role=band");
       return;
     }
     setOpen(true);
@@ -111,7 +111,7 @@ export function PostGigButton({ bandId, accountType }: PostGigButtonProps) {
         <Plus className="h-4 w-4" />
         {accountType === "band" || !bandId
           ? "Post replacement gig"
-          : "Switch to Band to post"}
+          : "Register a Band to post"}
       </Button>
 
       <Modal
@@ -121,7 +121,7 @@ export function PostGigButton({ bandId, accountType }: PostGigButtonProps) {
         subtitle="Specify the instrument, genre, date, location, and compensation."
       >
         {error && (
-          <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+          <div className="mb-4 rounded-lg border border-red-400/35 bg-red-500/15 px-3.5 py-2.5 text-xs text-red-100">
             {error}
           </div>
         )}

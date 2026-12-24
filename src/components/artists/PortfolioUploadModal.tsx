@@ -166,8 +166,8 @@ export function PortfolioUploadModal({
           className={cn(
             "flex items-center justify-center gap-2 rounded-lg border py-2 text-xs font-semibold cursor-pointer",
             mode === "file"
-              ? "border-[#1DB954] bg-[#1DB954]/12 text-[#1DB954]"
-              : "border-[#253028] text-[#98A59C]"
+              ? "border-[#DFB6B2] bg-[#522B5B] text-[#FBE4D8]"
+              : "border-[#522B5B] text-[#DFB6B2] hover:bg-[#522B5B]/40"
           )}
         >
           <Upload className="h-3.5 w-3.5" /> Upload file
@@ -178,8 +178,8 @@ export function PortfolioUploadModal({
           className={cn(
             "flex items-center justify-center gap-2 rounded-lg border py-2 text-xs font-semibold cursor-pointer",
             mode === "link"
-              ? "border-[#1DB954] bg-[#1DB954]/12 text-[#1DB954]"
-              : "border-[#253028] text-[#98A59C]"
+              ? "border-[#DFB6B2] bg-[#522B5B] text-[#FBE4D8]"
+              : "border-[#522B5B] text-[#DFB6B2] hover:bg-[#522B5B]/40"
           )}
         >
           <LinkIcon className="h-3.5 w-3.5" /> External URL (YouTube/Vimeo)
@@ -187,7 +187,7 @@ export function PortfolioUploadModal({
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+        <div className="mb-4 rounded-lg border border-red-400/35 bg-red-500/15 px-3.5 py-2.5 text-xs text-red-100">
           {error}
         </div>
       )}
@@ -245,7 +245,7 @@ export function PortfolioUploadModal({
               type="file"
               accept={acceptTypes}
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="block w-full cursor-pointer rounded-md border border-dashed border-[#344439] bg-[#121814] p-4 text-xs text-[#98A59C] file:mr-4 file:rounded-md file:border-0 file:bg-[#1DB954] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#0C100E] hover:border-[#1DB954]/60"
+              className="block w-full cursor-pointer rounded-md border border-dashed border-[#854F6C] bg-[#190019]/70 p-4 text-xs text-[#DFB6B2] file:mr-4 file:rounded-md file:border-0 file:bg-[#DFB6B2] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#190019] hover:border-[#DFB6B2]"
             />
           </div>
         ) : (

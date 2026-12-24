@@ -34,7 +34,7 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
-  // Keep auth pages strictly split-screen matching Initial reference.png
+  // Keep auth pages strictly split-screen
   if (pathname === "/login" || pathname === "/signup") {
     return null;
   }
@@ -54,21 +54,21 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#1E2721] bg-[#0C100E]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#522B5B] bg-[#190019]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand lockup */}
         <Link
           href="/"
           className="flex items-center gap-3 group focus:outline-none"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#1DB954] font-mono text-xs font-extrabold text-[#0C100E] transition-transform group-hover:scale-105">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#DFB6B2] font-mono text-xs font-extrabold text-[#190019] transition-transform group-hover:scale-105 group-hover:bg-[#FBE4D8]">
             {siteConfig.wordmark.slice(0, 2)}
           </span>
           <div className="flex flex-col leading-none">
-            <span className="text-base font-bold tracking-[-0.04em] text-[#F3F6F4]">
+            <span className="text-base font-bold tracking-[-0.04em] text-[#FBE4D8]">
               {siteConfig.wordmark}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#98A59C]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#DFB6B2]">
               {siteConfig.name}
             </span>
           </div>
@@ -87,8 +87,8 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
                 className={cn(
                   "flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
                   active
-                    ? "bg-[#1DB954]/12 text-[#1DB954]"
-                    : "text-[#B4C0B8] hover:bg-white/5 hover:text-[#F3F6F4]"
+                    ? "bg-[#522B5B] text-[#FBE4D8]"
+                    : "text-[#DFB6B2] hover:bg-[#2B124C] hover:text-[#FBE4D8]"
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -102,8 +102,8 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
               className={cn(
                 "flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
                 pathname === "/dashboard"
-                  ? "bg-[#1DB954]/12 text-[#1DB954]"
-                  : "text-[#B4C0B8] hover:bg-white/5 hover:text-[#F3F6F4]"
+                  ? "bg-[#522B5B] text-[#FBE4D8]"
+                  : "text-[#DFB6B2] hover:bg-[#2B124C] hover:text-[#FBE4D8]"
               )}
             >
               <LayoutDashboard className="h-4 w-4" />
@@ -118,7 +118,7 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
             <>
               <Link
                 href={`/artists/${profile.username}`}
-                className="flex items-center gap-2.5 rounded-full border border-[#253028] bg-[#121814] py-1 pl-1 pr-3 text-sm hover:border-[#1DB954]/50 transition-colors"
+                className="flex items-center gap-2.5 rounded-full border border-[#522B5B] bg-[#2B124C] py-1 pl-1 pr-3 text-sm hover:border-[#DFB6B2] transition-colors"
               >
                 <Avatar
                   src={profile.avatar_url}
@@ -126,7 +126,7 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
                   size="sm"
                   className="h-7 w-7 text-[10px]"
                 />
-                <span className="max-w-[140px] truncate font-medium text-[#F3F6F4]">
+                <span className="max-w-[140px] truncate font-medium text-[#FBE4D8]">
                   {profile.display_name}
                 </span>
               </Link>
@@ -155,7 +155,7 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
               </Link>
               <Link href="/signup">
                 <Button variant="primary" size="sm">
-                  Join {siteConfig.name}
+                  Sign up
                 </Button>
               </Link>
             </>
@@ -165,7 +165,7 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
         {/* Mobile menu toggle */}
         <button
           type="button"
-          className="md:hidden rounded-lg p-2 text-[#B4C0B8] hover:bg-white/5 hover:text-white cursor-pointer"
+          className="md:hidden rounded-lg p-2 text-[#DFB6B2] hover:bg-[#2B124C] hover:text-[#FBE4D8] cursor-pointer"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((o) => !o)}
         >
@@ -175,7 +175,7 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="border-t border-[#1E2721] bg-[#0C100E] px-4 py-4 md:hidden">
+        <div className="border-t border-[#522B5B] bg-[#190019] px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => {
               const Icon = item.icon;
@@ -184,9 +184,9 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#D5DDD7] hover:bg-white/5"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#FBE4D8] hover:bg-[#2B124C]"
                 >
-                  <Icon className="h-4 w-4 text-[#1DB954]" />
+                  <Icon className="h-4 w-4 text-[#DFB6B2]" />
                   {item.label}
                 </Link>
               );
@@ -196,15 +196,15 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
                 <Link
                   href="/dashboard"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#D5DDD7] hover:bg-white/5"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#FBE4D8] hover:bg-[#2B124C]"
                 >
-                  <LayoutDashboard className="h-4 w-4 text-[#1DB954]" />
+                  <LayoutDashboard className="h-4 w-4 text-[#DFB6B2]" />
                   Dashboard
                 </Link>
                 <Link
                   href={`/artists/${profile.username}`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#D5DDD7] hover:bg-white/5"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#FBE4D8] hover:bg-[#2B124C]"
                 >
                   <Avatar
                     src={profile.avatar_url}
@@ -217,15 +217,15 @@ export function Navbar({ profile, supabaseConfigured }: NavbarProps) {
                 <Link
                   href="/settings"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#D5DDD7] hover:bg-white/5"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#FBE4D8] hover:bg-[#2B124C]"
                 >
-                  <Settings className="h-4 w-4 text-[#1DB954]" />
+                  <Settings className="h-4 w-4 text-[#DFB6B2]" />
                   Settings
                 </Link>
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="mt-2 flex items-center gap-3 rounded-lg border border-[#253028] px-3 py-2.5 text-sm font-medium text-red-300 hover:bg-red-500/10 cursor-pointer"
+                  className="mt-2 flex items-center gap-3 rounded-lg border border-[#522B5B] px-3 py-2.5 text-sm font-medium text-red-200 hover:bg-red-500/15 cursor-pointer"
                 >
                   <LogOut className="h-4 w-4" />
                   Log out

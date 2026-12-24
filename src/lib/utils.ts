@@ -60,6 +60,19 @@ export function sanitizeUsername(input: string): string {
   return base.length >= 3 ? base : `artist-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+const SYNTHETIC_EMAIL_DOMAIN = "users.findmusicians.app";
+
+/** Converts a username to a deterministic Supabase-compatible email for username-only auth. */
+export function usernameToAuthEmail(username: string): string {
+  const clean = username
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "-")
+    .replace(/^[-_]+|[-_]+$/g, "")
+    .slice(0, 40);
+  return `${clean}@${SYNTHETIC_EMAIL_DOMAIN}`;
+}
+
 /** Extracts an embeddable YouTube or Vimeo URL, returning null for unsupported URLs. */
 export function getVideoEmbedUrl(url: string): string | null {
   try {
@@ -117,20 +130,20 @@ export function getStatusBadgeStyle(status: string): string {
     case "open":
     case "accepted":
     case "completed":
-      return "bg-[#1DB954]/15 text-[#22D662] border-[#1DB954]/30";
+      return "bg-[#DFB6B2]/15 text-[#FBE4D8] border-[#DFB6B2]/45";
     case "pending":
     case "busy":
-      return "bg-amber-400/10 text-amber-300 border-amber-400/25";
+      return "bg-[#854F6C]/30 text-[#FBE4D8] border-[#854F6C]/65";
     case "declined":
     case "cancelled":
     case "withdrawn":
     case "unavailable":
     case "closed":
-      return "bg-zinc-500/15 text-zinc-400 border-zinc-500/30";
+      return "bg-[#190019]/70 text-[#DFB6B2]/80 border-[#522B5B]";
     case "filled":
-      return "bg-sky-400/10 text-sky-300 border-sky-400/25";
+      return "bg-[#522B5B]/75 text-[#FBE4D8] border-[#DFB6B2]/35";
     default:
-      return "bg-white/5 text-zinc-300 border-white/10";
+      return "bg-[#522B5B]/40 text-[#FBE4D8] border-[#522B5B]";
   }
 }
 

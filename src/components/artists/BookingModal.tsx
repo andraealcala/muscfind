@@ -126,14 +126,14 @@ export function BookingModal({
     >
       {submitted ? (
         <div className="py-6 text-center">
-          <CheckCircle2 className="mx-auto h-12 w-12 text-[#1DB954]" />
-          <h3 className="mt-3 text-lg font-bold text-[#F3F6F4]">
+          <CheckCircle2 className="mx-auto h-12 w-12 text-[#DFB6B2]" />
+          <h3 className="mt-3 text-lg font-bold text-[#FBE4D8]">
             Booking request sent!
           </h3>
-          <p className="mt-1 text-sm text-[#98A59C]">
+          <p className="mt-1 text-sm text-[#DFB6B2]">
             {artistName} will see your event details and respond directly from their dashboard.
           </p>
-          <div className="mt-6 flex justify-center gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button
               variant="secondary"
               onClick={() => {
@@ -151,7 +151,7 @@ export function BookingModal({
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+            <div className="rounded-lg border border-red-400/35 bg-red-500/15 px-3.5 py-2.5 text-xs text-red-100">
               {error}
             </div>
           )}
@@ -193,7 +193,7 @@ export function BookingModal({
                 required
               />
               {isDateBlocked && (
-                <p className="mt-1 text-[11px] text-amber-300">
+                <p className="mt-1 text-[11px] text-[#DFB6B2]">
                   Artist marked this date unavailable.
                 </p>
               )}

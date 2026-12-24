@@ -42,15 +42,15 @@ export default async function GigsPage({ searchParams }: GigsPageProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#1E2721] pb-6">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#522B5B] pb-6">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#1DB954]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#DFB6B2]">
             {siteConfig.signalCode} // SUB BOARD
           </p>
-          <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-[#F3F6F4]">
+          <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-[#FBE4D8]">
             Replacement musician gigs
           </h1>
-          <p className="mt-1.5 max-w-xl text-sm text-[#98A59C]">
+          <p className="mt-1.5 max-w-xl text-sm text-[#DFB6B2]">
             Find temporary paid subbing calls posted by local bands — or post an open
             slot when a band member is unavailable.
           </p>
@@ -66,12 +66,12 @@ export default async function GigsPage({ searchParams }: GigsPageProps) {
       <form
         action="/gigs"
         method="GET"
-        className="mb-8 grid grid-cols-1 gap-3 rounded-2xl border border-[#222C25] bg-[#121814] p-4 sm:grid-cols-2 lg:grid-cols-5"
+        className="mb-8 grid grid-cols-1 gap-3 rounded-2xl border border-[#522B5B] bg-[#2B124C] p-4 sm:grid-cols-2 lg:grid-cols-5"
       >
         <select
           name="instrument"
           defaultValue={instrument ?? ""}
-          className="h-10 rounded-md border border-[#253028] bg-[#171D19] px-3 text-sm text-[#F3F6F4]"
+          className="h-10 rounded-md border border-[#522B5B] bg-[#190019] px-3 text-sm text-[#FBE4D8] focus:border-[#DFB6B2] focus:outline-none"
         >
           <option value="">All instruments</option>
           {siteConfig.instruments.map((i) => (
@@ -84,7 +84,7 @@ export default async function GigsPage({ searchParams }: GigsPageProps) {
         <select
           name="genre"
           defaultValue={genre ?? ""}
-          className="h-10 rounded-md border border-[#253028] bg-[#171D19] px-3 text-sm text-[#F3F6F4]"
+          className="h-10 rounded-md border border-[#522B5B] bg-[#190019] px-3 text-sm text-[#FBE4D8] focus:border-[#DFB6B2] focus:outline-none"
         >
           <option value="">All genres</option>
           {siteConfig.genres.map((g) => (
@@ -97,7 +97,7 @@ export default async function GigsPage({ searchParams }: GigsPageProps) {
         <select
           name="city"
           defaultValue={city ?? ""}
-          className="h-10 rounded-md border border-[#253028] bg-[#171D19] px-3 text-sm text-[#F3F6F4]"
+          className="h-10 rounded-md border border-[#522B5B] bg-[#190019] px-3 text-sm text-[#FBE4D8] focus:border-[#DFB6B2] focus:outline-none"
         >
           <option value="">All cities</option>
           {siteConfig.cities.map((c) => (
@@ -110,7 +110,7 @@ export default async function GigsPage({ searchParams }: GigsPageProps) {
         <select
           name="status"
           defaultValue={status}
-          className="h-10 rounded-md border border-[#253028] bg-[#171D19] px-3 text-sm text-[#F3F6F4]"
+          className="h-10 rounded-md border border-[#522B5B] bg-[#190019] px-3 text-sm text-[#FBE4D8] focus:border-[#DFB6B2] focus:outline-none"
         >
           <option value="open">Open only</option>
           <option value="all">All statuses</option>
@@ -129,15 +129,15 @@ export default async function GigsPage({ searchParams }: GigsPageProps) {
             <Link
               key={gig.id}
               href={`/gigs/${gig.id}`}
-              className="group flex flex-col justify-between rounded-2xl border border-[#222C25] bg-[#121814] p-6 transition-all hover:border-[#1DB954]/55"
+              className="group flex flex-col justify-between rounded-2xl border border-[#522B5B] bg-[#2B124C] p-6 transition-all hover:border-[#DFB6B2]"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-[#1DB954]/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#7FE2A1]">
+                    <span className="rounded-md bg-[#522B5B] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#FBE4D8]">
                       {gig.instrument_needed}
                     </span>
-                    <span className="rounded-md bg-white/5 px-2.5 py-0.5 text-[11px] text-[#C4CFC7]">
+                    <span className="rounded-md bg-[#190019]/50 px-2.5 py-0.5 text-[11px] text-[#DFB6B2]">
                       {gig.genre}
                     </span>
                   </div>
@@ -151,31 +151,31 @@ export default async function GigsPage({ searchParams }: GigsPageProps) {
                   </span>
                 </div>
 
-                <h2 className="mt-3 text-xl font-bold text-[#F3F6F4] group-hover:text-[#1DB954] transition-colors">
+                <h2 className="mt-3 text-xl font-bold text-[#FBE4D8] group-hover:text-[#DFB6B2] transition-colors">
                   {gig.title}
                 </h2>
-                <p className="mt-2 line-clamp-2 text-sm text-[#98A59C]">
+                <p className="mt-2 line-clamp-2 text-sm text-[#DFB6B2]/90">
                   {gig.description}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#B4C0B8]">
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#FBE4D8]/85">
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-[#1DB954]" />
+                    <MapPin className="h-3.5 w-3.5 text-[#DFB6B2]" />
                     {gig.venue_name ? `${gig.venue_name}, ` : ""}
                     {gig.location_city}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-[#1DB954]" />
+                    <Calendar className="h-3.5 w-3.5 text-[#DFB6B2]" />
                     {formatDate(gig.gig_date)}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-[#1DB954]" />
+                    <Clock className="h-3.5 w-3.5 text-[#DFB6B2]" />
                     {gig.duration_hours} hrs
                   </span>
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-[#1E2721] pt-4">
+              <div className="mt-5 flex items-center justify-between border-t border-[#522B5B] pt-4">
                 <div className="flex items-center gap-2.5">
                   <Avatar
                     src={gig.band?.avatar_url}
@@ -183,20 +183,20 @@ export default async function GigsPage({ searchParams }: GigsPageProps) {
                     size="sm"
                   />
                   <div>
-                    <p className="text-xs font-semibold text-[#F3F6F4]">
+                    <p className="text-xs font-semibold text-[#FBE4D8]">
                       {gig.band?.display_name ?? "Local Band"}
                     </p>
-                    <p className="font-mono text-[10px] text-[#7D8B81]">
+                    <p className="font-mono text-[10px] text-[#DFB6B2]/75">
                       Posted by band
                     </p>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <p className="font-mono text-lg font-bold text-[#1DB954]">
+                  <p className="font-mono text-lg font-bold text-[#FBE4D8]">
                     {formatCurrency(gig.compensation)}
                   </p>
-                  <p className="font-mono text-[10px] uppercase text-[#7D8B81]">
+                  <p className="font-mono text-[10px] uppercase text-[#DFB6B2]/75">
                     {gig.compensation_type.replace("_", " ")}
                   </p>
                 </div>
@@ -205,14 +205,14 @@ export default async function GigsPage({ searchParams }: GigsPageProps) {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-[#253028] bg-[#121814] p-12 text-center">
-          <Radio className="mx-auto h-10 w-10 text-[#64776B]" />
-          <h2 className="mt-3 text-lg font-bold text-[#F3F6F4]">
+        <div className="rounded-2xl border border-dashed border-[#522B5B] bg-[#2B124C] p-12 text-center">
+          <Radio className="mx-auto h-10 w-10 text-[#854F6C]" />
+          <h2 className="mt-3 text-lg font-bold text-[#FBE4D8]">
             {configured
               ? "No replacement gigs match your filters"
               : "Connect Supabase to view open gigs"}
           </h2>
-          <p className="mx-auto mt-1.5 max-w-md text-sm text-[#98A59C]">
+          <p className="mx-auto mt-1.5 max-w-md text-sm text-[#DFB6B2]">
             {configured
               ? "Bands can post new replacement musician opportunities anytime."
               : "Once your Supabase project is linked, bands can post real opportunities and musicians can apply."}

@@ -1,22 +1,38 @@
 import { z } from "zod";
 
 export const loginSchema = z.object({
-  email: z.string().trim().email("Enter a valid email address."),
+  identifier: z
+    .string()
+    .trim()
+    .min(3, "Enter your username or email."),
   password: z.string().min(6, "Password must be at least 6 characters."),
 });
 
 export const signupSchema = z.object({
-  displayName: z
+  username: z
     .string()
     .trim()
-    .min(2, "Enter a display name (at least 2 characters).")
-    .max(80, "Display name must be 80 characters or fewer."),
-  email: z.string().trim().email("Enter a valid email address."),
+    .toLowerCase()
+    .regex(
+      /^[a-z0-9][a-z0-9_-]{2,39}$/,
+      "Username must be 3-40 characters using letters, numbers, hyphens, or underscores."
+    ),
   password: z
     .string()
     .min(8, "Password must be at least 8 characters.")
     .max(72, "Password is too long."),
-  accountType: z.enum(["customer", "musician", "band"]),
+  accountType: z.enum(["customer", "musician", "band"]).default("customer"),
+  displayName: z
+    .string()
+    .trim()
+    .max(80, "Name must be 80 characters or fewer.")
+    .optional(),
+  email: z
+    .string()
+    .trim()
+    .email("Enter a valid email address.")
+    .optional()
+    .or(z.literal("")),
 });
 
 export const profileUpdateSchema = z

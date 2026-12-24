@@ -3,7 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Camera, CheckCircle2, ExternalLink, Loader2 } from "lucide-react";
+import {
+  ArrowRight,
+  Camera,
+  CheckCircle2,
+  ExternalLink,
+  Loader2,
+  Mic2,
+  Users,
+} from "lucide-react";
 import { siteConfig, type AccountType } from "@/config/site";
 import { createClient } from "@/lib/supabase/client";
 import { profileUpdateSchema } from "@/lib/validation/schemas";
@@ -21,6 +29,7 @@ import {
 interface ProfileSettingsFormProps {
   profile: Profile;
   welcome?: boolean;
+  suggestedRole?: "musician" | "band";
 }
 
 function toggleItem(list: string[], item: string): string[] {
@@ -30,13 +39,17 @@ function toggleItem(list: string[], item: string): string[] {
 export function ProfileSettingsForm({
   profile,
   welcome,
+  suggestedRole,
 }: ProfileSettingsFormProps) {
   const router = useRouter();
+  const initialRole: AccountType =
+    profile.account_type === "customer" && suggestedRole
+      ? suggestedRole
+      : profile.account_type;
+
   const [displayName, setDisplayName] = useState(profile.display_name);
   const [username, setUsername] = useState(profile.username);
-  const [accountType, setAccountType] = useState<AccountType>(
-    profile.account_type
-  );
+  const [accountType, setAccountType] = useState<AccountType>(initialRole);
   const [avatarUrl, setAvatarUrl] = useState(profile.avatar_url);
   const [headline, setHeadline] = useState(profile.headline ?? "");
   const [bio, setBio] = useState(profile.bio ?? "");
@@ -71,9 +84,36 @@ export function ProfileSettingsForm({
   const [spotify, setSpotify] = useState(profile.social_links?.spotify ?? "");
 
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [upgradingRole, setUpgradingRole] = useState<"musician" | "band" | null>(
+    null
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+
+  const handleQuickUpgrade = async (targetRole: "musician" | "band") => {
+    setError(null);
+    setSaved(false);
+    setUpgradingRole(targetRole);
+    try {
+      const supabase = createClient();
+      const { error: dbError } = await supabase
+        .from("profiles")
+        .update({ account_type: targetRole })
+        .eq("id", profile.id);
+
+      if (dbError) {
+        setError(dbError.message);
+        return;
+      }
+
+      setAccountType(targetRole);
+      setSaved(true);
+      router.refresh();
+    } finally {
+      setUpgradingRole(null);
+    }
+  };
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -178,28 +218,110 @@ export function ProfileSettingsForm({
 
   return (
     <div className="space-y-6">
-      {welcome && (
-        <div className="rounded-xl border border-[#1DB954]/35 bg-[#1DB954]/10 p-4 text-sm text-[#B7F4CA]">
-          Welcome to {siteConfig.name}! Complete your profile details below so
-          customers and bands can discover you.
+      {/* Welcome / Optional Performer Upgrade Banner */}
+      {(welcome || accountType === "customer") && (
+        <div className="rounded-2xl border border-[#DFB6B2]/40 bg-gradient-to-br from-[#2B124C] via-[#522B5B]/75 to-[#2B124C] p-6 shadow-xl">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#DFB6B2]">
+            {welcome ? `Welcome, @${profile.username}` : "Optional upgrade"}
+          </p>
+          <h2 className="mt-1.5 text-xl font-bold text-[#FBE4D8]">
+            {accountType === "customer"
+              ? "Your account is ready to browse and book!"
+              : `You're registered as a ${
+                  accountType === "band" ? "Band" : "Musician"
+                }!`}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-sm text-[#FBE4D8]/85">
+            {accountType === "customer"
+              ? "Want to showcase your music, accept event bookings, or join replacement gigs? Register as a Musician or Band below — completely optional."
+              : "Complete your performer details below so event clients and bands can discover you."}
+          </p>
+
+          {accountType === "customer" && (
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                disabled={upgradingRole !== null}
+                onClick={() => handleQuickUpgrade("musician")}
+                className="group flex items-center justify-between gap-3 rounded-xl border border-[#DFB6B2]/35 bg-[#190019]/55 p-4 text-left transition-all hover:border-[#FBE4D8] hover:bg-[#522B5B] cursor-pointer disabled:opacity-60"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#DFB6B2] text-[#190019]">
+                    {upgradingRole === "musician" ? (
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    ) : (
+                      <Mic2 className="h-5 w-5" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-[#FBE4D8]">
+                      Register as a Musician
+                    </p>
+                    <p className="text-xs text-[#DFB6B2]">
+                      Solo portfolio &amp; subbing gigs
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#DFB6B2] transition-transform group-hover:translate-x-0.5 group-hover:text-[#FBE4D8]" />
+              </button>
+
+              <button
+                type="button"
+                disabled={upgradingRole !== null}
+                onClick={() => handleQuickUpgrade("band")}
+                className="group flex items-center justify-between gap-3 rounded-xl border border-[#DFB6B2]/35 bg-[#190019]/55 p-4 text-left transition-all hover:border-[#FBE4D8] hover:bg-[#522B5B] cursor-pointer disabled:opacity-60"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#DFB6B2] text-[#190019]">
+                    {upgradingRole === "band" ? (
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    ) : (
+                      <Users className="h-5 w-5" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-[#FBE4D8]">
+                      Register a Band
+                    </p>
+                    <p className="text-xs text-[#DFB6B2]">
+                      Lineup, demos &amp; post sub gigs
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#DFB6B2] transition-transform group-hover:translate-x-0.5 group-hover:text-[#FBE4D8]" />
+              </button>
+            </div>
+          )}
+
+          {welcome && accountType === "customer" && (
+            <div className="mt-4">
+              <Link
+                href="/discover"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DFB6B2] hover:text-[#FBE4D8]"
+              >
+                Skip for now &amp; continue as a Customer{" "}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          )}
         </div>
       )}
 
       {error && (
-        <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-200">
+        <div className="rounded-lg border border-red-400/35 bg-red-500/15 px-4 py-3 text-xs text-red-100">
           {error}
         </div>
       )}
 
       {saved && (
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-[#1DB954]/35 bg-[#1DB954]/10 px-4 py-3 text-xs text-[#9DF0B8]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#DFB6B2]/45 bg-[#522B5B]/70 px-4 py-3 text-xs text-[#FBE4D8]">
           <span className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#1DB954]" />
+            <CheckCircle2 className="h-4 w-4 text-[#DFB6B2]" />
             Profile saved successfully.
           </span>
           <Link
             href={`/artists/${username.toLowerCase()}`}
-            className="inline-flex items-center gap-1 font-semibold text-[#1DB954] hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-[#FBE4D8] hover:underline"
           >
             View public profile <ExternalLink className="h-3 w-3" />
           </Link>
@@ -207,19 +329,19 @@ export function ProfileSettingsForm({
       )}
 
       {/* Avatar Upload Card */}
-      <div className="flex flex-wrap items-center gap-5 rounded-2xl border border-[#222C25] bg-[#121814] p-6">
+      <div className="flex flex-wrap items-center gap-5 rounded-2xl border border-[#522B5B] bg-[#2B124C] p-6">
         <Avatar src={avatarUrl} name={displayName} size="lg" />
         <div className="flex-1 min-w-[200px]">
-          <h2 className="font-bold text-[#F3F6F4]">Profile photo</h2>
-          <p className="text-xs text-[#98A59C]">
+          <h2 className="font-bold text-[#FBE4D8]">Profile photo</h2>
+          <p className="text-xs text-[#DFB6B2]">
             Square JPG, PNG, or WebP up to 5 MB. Stored securely in Supabase Storage.
           </p>
         </div>
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#2E3C32] bg-[#171D19] px-4 py-2 text-xs font-semibold text-[#F3F6F4] hover:border-[#1DB954] transition-colors">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#522B5B] bg-[#190019]/70 px-4 py-2 text-xs font-semibold text-[#FBE4D8] hover:border-[#DFB6B2] hover:bg-[#522B5B] transition-colors">
           {uploadingAvatar ? (
-            <Loader2 className="h-4 w-4 animate-spin text-[#1DB954]" />
+            <Loader2 className="h-4 w-4 animate-spin text-[#DFB6B2]" />
           ) : (
-            <Camera className="h-4 w-4 text-[#1DB954]" />
+            <Camera className="h-4 w-4 text-[#DFB6B2]" />
           )}
           {uploadingAvatar ? "Uploading..." : "Upload photo"}
           <input
@@ -234,14 +356,20 @@ export function ProfileSettingsForm({
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* Core Info */}
-        <div className="rounded-2xl border border-[#222C25] bg-[#121814] p-6 space-y-4">
-          <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#1DB954]">
+        <div className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-6 space-y-4">
+          <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#DFB6B2]">
             Basic information
           </h2>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="set-name">Display / band name</Label>
+              <Label htmlFor="set-name">
+                {accountType === "band"
+                  ? "Band name"
+                  : accountType === "musician"
+                  ? "Artist / stage name"
+                  : "Display name"}
+              </Label>
               <Input
                 id="set-name"
                 value={displayName}
@@ -259,7 +387,7 @@ export function ProfileSettingsForm({
                 }
                 required
               />
-              <p className="mt-1 font-mono text-[10px] text-[#7D8B81]">
+              <p className="mt-1 font-mono text-[10px] text-[#DFB6B2]/75">
                 /artists/{username || "your-name"}
               </p>
             </div>
@@ -333,8 +461,8 @@ export function ProfileSettingsForm({
         {/* Performer details */}
         {isPerformer && (
           <>
-            <div className="rounded-2xl border border-[#222C25] bg-[#121814] p-6 space-y-4">
-              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#1DB954]">
+            <div className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-6 space-y-4">
+              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#DFB6B2]">
                 Rates &amp; experience
               </h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
@@ -392,8 +520,8 @@ export function ProfileSettingsForm({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#222C25] bg-[#121814] p-6 space-y-5">
-              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#1DB954]">
+            <div className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-6 space-y-5">
+              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#DFB6B2]">
                 Musical specialties
               </h2>
 
@@ -410,8 +538,8 @@ export function ProfileSettingsForm({
                         className={cn(
                           "rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
                           active
-                            ? "border-[#1DB954] bg-[#1DB954]/15 text-[#7FE2A1]"
-                            : "border-[#253028] bg-[#171D19] text-[#98A59C] hover:border-[#3A4C3F]"
+                            ? "border-[#DFB6B2] bg-[#DFB6B2] text-[#190019]"
+                            : "border-[#522B5B] bg-[#190019]/50 text-[#DFB6B2] hover:border-[#854F6C] hover:text-[#FBE4D8]"
                         )}
                       >
                         {g}
@@ -436,8 +564,8 @@ export function ProfileSettingsForm({
                         className={cn(
                           "rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
                           active
-                            ? "border-[#1DB954] bg-[#1DB954]/15 text-[#7FE2A1]"
-                            : "border-[#253028] bg-[#171D19] text-[#98A59C] hover:border-[#3A4C3F]"
+                            ? "border-[#DFB6B2] bg-[#DFB6B2] text-[#190019]"
+                            : "border-[#522B5B] bg-[#190019]/50 text-[#DFB6B2] hover:border-[#854F6C] hover:text-[#FBE4D8]"
                         )}
                       >
                         {inst}
@@ -462,8 +590,8 @@ export function ProfileSettingsForm({
                         className={cn(
                           "rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
                           active
-                            ? "border-[#1DB954] bg-[#1DB954]/15 text-[#7FE2A1]"
-                            : "border-[#253028] bg-[#171D19] text-[#98A59C] hover:border-[#3A4C3F]"
+                            ? "border-[#DFB6B2] bg-[#DFB6B2] text-[#190019]"
+                            : "border-[#522B5B] bg-[#190019]/50 text-[#DFB6B2] hover:border-[#854F6C] hover:text-[#FBE4D8]"
                         )}
                       >
                         {ev}
@@ -477,8 +605,8 @@ export function ProfileSettingsForm({
         )}
 
         {/* Social Links */}
-        <div className="rounded-2xl border border-[#222C25] bg-[#121814] p-6 space-y-4">
-          <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#1DB954]">
+        <div className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-6 space-y-4">
+          <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#DFB6B2]">
             Social &amp; streaming links
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -524,7 +652,7 @@ export function ProfileSettingsForm({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href={`/artists/${profile.username}`}
-            className="text-sm text-[#98A59C] hover:text-[#1DB954]"
+            className="text-sm text-[#DFB6B2] hover:text-[#FBE4D8]"
           >
             Preview public profile →
           </Link>

@@ -59,17 +59,17 @@ export function DiscoverFiltersBar({ initial }: DiscoverFiltersBarProps) {
   return (
     <form
       onSubmit={applyFilters}
-      className="rounded-2xl border border-[#222C25] bg-[#121814] p-5 space-y-4"
+      className="rounded-2xl border border-[#522B5B] bg-[#2B124C] p-5 space-y-4"
     >
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#1DB954]">
+        <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#DFB6B2]">
           <SlidersHorizontal className="h-3.5 w-3.5" />
           Filter talent
         </div>
         <button
           type="button"
           onClick={resetFilters}
-          className="inline-flex items-center gap-1 text-xs text-[#8D9B91] hover:text-[#F3F6F4] cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs text-[#DFB6B2] hover:text-[#FBE4D8] cursor-pointer"
         >
           <RotateCcw className="h-3 w-3" /> Reset
         </button>
@@ -78,7 +78,7 @@ export function DiscoverFiltersBar({ initial }: DiscoverFiltersBarProps) {
       <div>
         <Label htmlFor="f-q">Keyword</Label>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E7C73]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#DFB6B2]/70" />
           <Input
             id="f-q"
             className="pl-9"

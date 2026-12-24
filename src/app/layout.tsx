@@ -43,7 +43,7 @@ export default async function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="flex min-h-screen flex-col font-sans antialiased bg-[#0C100E] text-[#F3F6F4]">
+      <body className="flex min-h-screen flex-col font-sans antialiased bg-[#190019] text-[#FBE4D8]">
         <SetupBanner supabaseConfigured={supabaseConfigured} />
         <Navbar profile={profile} supabaseConfigured={supabaseConfigured} />
         <main className="flex-1">{children}</main>
